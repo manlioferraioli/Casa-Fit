@@ -1,0 +1,11 @@
+name = "casa-fit-polar"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://manlioferraioli.github.io"
+
+# Crea il KV "casa-fit-store" e incolla qui il suo id se usi wrangler da terminale
+[[kv_namespaces]]
+binding = "STORE"
+id = "INSERISCI_ID_KV"
