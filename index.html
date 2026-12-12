@@ -157,6 +157,7 @@ function props(list){let o='<line class="floor" x1="0" y1="200" x2="320" y2="200
   if(k==='incline'){o+=`<g class="prop"><rect x="150" y="165" width="95" height="9" rx="3"/><rect x="225" y="174" width="7" height="26"/><rect x="160" y="174" width="7" height="26"/><line x1="152" y1="170" x2="72" y2="124" class="pad"/><line x1="112" y1="148" x2="112" y2="200" class="leg"/></g>`}
   if(k==='upright'){o+=`<g class="prop"><rect x="122" y="165" width="95" height="9" rx="3"/><rect x="200" y="174" width="7" height="26"/><rect x="128" y="174" width="7" height="26"/><line x1="134" y1="165" x2="134" y2="92" class="pad"/></g>`}
   if(k==='bars'){let r='';for(let y=192;y>10;y-=17)r+=`<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" class="rung"/>`;o+=`<g class="bars">${r}<line x1="${a}" y1="8" x2="${a}" y2="200" class="rail"/><line x1="${b}" y1="8" x2="${b}" y2="200" class="rail"/></g>`}
+  if(k==='pullbar'){o+=`<g class="bars"><line x1="176" y1="14" x2="${a}" y2="14" class="rail"/><line x1="${a}" y1="46" x2="222" y2="14" class="rung"/></g>`}
   if(k==='mat'){o+=`<rect class="mat" x="${a}" y="196" width="${b-a}" height="4" rx="2"/>`}
  }return o}
 function render(ex,time){const p=poseAt(ex,time);return props(ex.props||[])+(ex.extra?ex.extra(p,time):'')+figure(p)}
@@ -196,9 +197,13 @@ const EX={
  birddog:{props:[['mat',40,280]],k:[[{x:130,y:148,t:0,A1:[182,197],A2:[186,197],L1:[92,196,-1],L2:[96,196,-1],h:10},1.2,.2],[{x:130,y:148,t:0,A1:[230,140],A2:[186,197],L1:[92,196,-1],L2:[52,146,-1],h:0},1.2,1],[{x:130,y:148,t:0,A1:[182,197],A2:[186,197],L1:[92,196,-1],L2:[96,196,-1],h:10},1.2,.2],[{x:130,y:148,t:0,A1:[182,197],A2:[230,140],L1:[52,146,-1],L2:[96,196,-1],h:0},1.2,1]]},
  ellittica:{props:[],fn:(time)=>{const a=time*2*Math.PI/1.6;const c=Math.cos(a),s2=Math.sin(a);return{x:160,y:104+2.5*Math.sin(2*a),t:-84,A1:[204-13*c,112+3*s2,1],A2:[204+13*c,112-3*s2,1],L1:[172+28*c,183+7*s2,-1],L2:[172-28*c,183-7*s2,-1]}},
   extra:(p)=>{const f1=p.L1,f2=p.L2;const h1=p.A1,h2=p.A2;return`<g class="prop"><rect x="70" y="190" width="200" height="10" rx="4"/><circle cx="92" cy="178" r="17" class="fly"/><line x1="250" y1="196" x2="232" y2="62" class="pad"/><rect x="216" y="50" width="34" height="14" rx="4"/><line x1="232" y1="70" x2="${h2[0].toFixed(1)}" y2="${h2[1].toFixed(1)}" class="hnd2"/><line x1="${(f2[0]-12).toFixed(1)}" y1="${(f2[1]+2).toFixed(1)}" x2="${(f2[0]+14).toFixed(1)}" y2="${(f2[1]+2).toFixed(1)}" class="ped2"/><line x1="${(f1[0]-12).toFixed(1)}" y1="${(f1[1]+2).toFixed(1)}" x2="${(f1[0]+14).toFixed(1)}" y2="${(f1[1]+2).toFixed(1)}" class="ped"/><line x1="232" y1="70" x2="${h1[0].toFixed(1)}" y2="${h1[1].toFixed(1)}" class="hnd"/></g>`}},
+ sbarra:{props:[['bars',262,300],['pullbar',262],['bench',140,250]],k:[[{x:203,y:120,t:-97,A1:[214,16,1],L1:[188,163,-1],L2:[194,163,-1],fd:0},1.4,.4],[{x:203,y:90,t:-97,A1:[214,16,1],L1:[188,163,-1],L2:[194,163,-1],fd:0},2,.4]]},
+ negativa:{props:[['bars',262,300],['pullbar',262],['bench',140,250]],k:[[{x:203,y:120,t:-97,A1:[214,16,1],L1:[188,163,-1],L2:[194,163,-1],fd:0},1.4,.3],[{x:203,y:90,t:-97,A1:[214,16,1],L1:[188,163,-1],L2:[194,163,-1],fd:0},4.5,.6]]},
+ scapole:{props:[['bars',262,300],['pullbar',262],['bench',140,250]],k:[[{x:203,y:122,t:-97,A1:[214,16],L1:[188,163,-1],L2:[194,163,-1],fd:0},1,.3],[{x:203,y:114,t:-97,A1:[214,16],L1:[188,163,-1],L2:[194,163,-1],fd:0},1,1]]},
  squeeze:{props:['bench'],k:[[lie({A1:[128,106,1],d:'g'}),2,.5],[lie({A1:[134,132,1],d:'g'}),1.2,.3]]},
  inversa:{props:['bench'],k:[[lie({A1:[130,106,1]}),2,.5],[lie({A1:[140,130,1]}),1.1,.3]]},
 };
+EX.supina=EX.sbarra;
 // ---- cards ----
 const SECTIONS=[
  {id:'forza-a',t:'Forza A: petto e spinta',d:'Circa 55 min',s:'Lunedì e venerdì (settimana dopo: solo mercoledì). Lascia 2 ripetizioni in canna, schiena sempre neutra.',c:[
@@ -215,7 +220,11 @@ const SECTIONS=[
  ]},
  {id:'forza-b',t:'Forza B: schiena, braccia, gambe',d:'Circa 55 min',s:'Mercoledì (settimana dopo: lunedì e venerdì).',c:[
   ['rematore_inc','Rematore a petto appoggiato su panca inclinata',['4 × 10–12','rec. 75 s'],['Pancia in giù sullo schienale a 30–45°','Il petto resta appoggiato: la schiena non lavora','Tira i gomiti verso i fianchi, scendi lento']],
-  ['trazioni','Trazioni assistite alla spalliera',['3 × 6–10','rec. 90 s'],['Piedi su un piolo basso per aiutarti','Tira con le braccia, spingi poco con le gambe','Se è dura: sali coi piedi e scendi in 4–5 s']],
+  ['scapole','Attivazione scapole alla sbarra',['2 × 8–10','rec. 60 s'],['Mani sulla sbarra in alto, piedi sempre appoggiati sulla panca','Braccia tese: abbassa le spalle lontano dalle orecchie, poi rilascia','Movimento piccolo, si muovono solo le scapole']],
+  ['sbarra','Trazioni alla sbarra con piedi sulla panca',['3 × 6–10','rec. 90 s'],['Panca sotto la sbarra, piedi sempre appoggiati: le gambe ti aiutano quanto serve','Prima abbassa le spalle, poi tira il petto verso la sbarra','Niente slanci e niente gambe che dondolano']],
+  ['supina','Trazioni a presa supina (variante)',['3 × 6–10','rec. 90 s'],['Palmi verso di te, mani alla larghezza delle spalle','Lavora di più i bicipiti: utile per le braccia','Piedi sempre appoggiati sulla panca']],
+  ['negativa','Trazioni negative (variante, dalla settimana 8)',['3 × 4–6','rec. 90 s'],['Sali aiutandoti con le gambe','Scendi lento in 4–5 s solo con le braccia','Ritorna con i piedi sulla panca, mai saltare giù']],
+  ['trazioni','Trazioni assistite alla spalliera (variante facile)',['3 × 6–10','rec. 90 s'],['Piedi su un piolo basso per aiutarti','Tira con le braccia, spingi poco con le gambe','Se è dura: sali coi piedi e scendi in 4–5 s']],
   ['hipthrust','Ponte glutei con spalle sulla panca',['3 × 12–15','rec. 75 s'],['Manubrio sul bacino, tenuto con le mani','Sali stringendo i glutei, non inarcare la schiena','In alto busto e cosce in linea']],
   ['bulgaro','Affondo bulgaro a corpo libero',['3 × 8–10 per gamba','rec. 75 s'],['Piede dietro sulla panca, una mano alla spalliera se serve','Scendi in verticale, busto alto','Senza manubri: niente carico sulla colonna']],
   ['curl','Curl in piedi',['3 × 10–12','rec. 60 s'],['Gomiti fermi lungo i fianchi','Niente slancio con la schiena','Scendi in 2–3 s']],
@@ -238,12 +247,12 @@ const CUES={};const NAMES={};for(const sec of SECTIONS)for(const c of sec.c){CUE
 // [id, sets, reps, rest s, variants?]
 const SESS={
  A:{name:'Forza A',sub:'Petto e spinta',min:55,ex:[['panca',4,'8–12',90],['spalliera_push',3,'10–15',75],['inclinata',3,'10–12',75,['inclinata','croci','squeeze','inversa']],['alzate',3,'12–15',60],['squatpanca',3,'10–12',75],['french',3,'10–12',60],['dip',2,'max (stop a 15)',60]]},
- B:{name:'Forza B',sub:'Schiena, braccia, gambe',min:55,ex:[['rematore_inc',4,'10–12',75],['trazioni',3,'6–10',90],['hipthrust',3,'12–15',75],['bulgaro',3,'8–10 per gamba',75],['curl',3,'10–12',60],['martello',2,'12 per braccio',60]]},
+ B:{name:'Forza B',sub:'Schiena, braccia, gambe',min:55,ex:[['rematore_inc',4,'10–12',75],['scapole',2,'8–10',60],['sbarra',3,'6–10',90,['sbarra','supina','negativa','trazioni']],['hipthrust',3,'12–15',75],['bulgaro',3,'8–10 per gamba',75],['curl',3,'10–12',60],['martello',2,'12 per braccio',60]]},
  C:{name:'Ellittica + core',sub:'Cardio e schiena neutra',min:45,ex:[['ellittica',1,'',0],['birddog',3,'6 per lato, tieni 5–8 s',30],['plank',3,'20–40 s',30],['laterale',2,'15–30 s per lato',30],['deadbug',3,'8 per lato',30],['farmer',3,'30–40 m, peso moderato',45]]},
  L:{name:'Ellittica leggera',sub:'O camminata di 30 minuti',min:25,ex:[['ellittica',1,'20–30 min facile',0]]},
 };
 const WARM=['5 min di ellittica facile','10 circonduzioni spalle avanti e indietro','10 piegamenti alla spalliera, mani all\'altezza del petto','1 serie leggera del primo esercizio'];
-const STRETCH=['Petto alla spalliera: mano su un piolo, ruota il busto','Dorsali: appeso alla spalliera con i piedi a terra','Flessori dell\'anca in affondo, busto dritto'];
+const STRETCH=['Petto alla spalliera: mano su un piolo, ruota il busto','Dorsali: mani alla sbarra e piedi a terra, lasciati pesare con le ginocchia piegate per 20–30 s','Flessori dell\'anca in affondo, busto dritto'];
 const ELL={1:'20 min facile',2:'20 min facile',3:'25 min',4:'25–30 min',5:'30 min',6:'30 min',7:'20 min leggera',8:'Intervalli: 5 facile + 6 × (1 veloce + 2 facile) + 5 facile',9:'Intervalli 6 × (1 + 2 min)',10:'Intervalli 6 × (1 + 2 min)',11:'Intervalli 6 × (1 + 2 min)',12:'35 min'};
 const WEEKNOTE=w=>w<=2?'Settimane 1–2: 2 serie per esercizio, peso facile, 3 ripetizioni in canna.':w===7?'Settimana di scarico: metà serie, stesso peso. Recupera.':w>=8&&w<=11?'Settimane 8–11: 1–2 ripetizioni in canna, 1 serie in più a distensioni e rematore.':w===12?'Settimana 12: test. Conta le ripetizioni massime pulite di piegamenti e trazioni.':'Settimane 3–6: serie piene, 2 ripetizioni in canna. Aumenta il peso quando chiudi tutte le serie al massimo delle ripetizioni.';
 function setsFor(id,base,w,sess){if(sess==='C'||sess==='L'){return w<=2&&base>1?2:base}if(w<=2)return 2;if(w===7)return Math.max(1,Math.ceil(base/2));if(w>=8&&w<=11&&(id==='panca'||id==='rematore_inc'))return base+1;return base}
@@ -270,6 +279,7 @@ const TIPS=[
  ['Ernia','Niente carichi sulla colonna: niente manubri pesanti sopra la testa o sulle spalle.'],
  ['Ernia','Prendi e posa i manubri piegando le gambe. Sulla panca: siediti con i manubri sulle cosce, poi sdraiati.'],
  ['Ernia','Niente allenamento nella prima ora dopo il risveglio: al mattino i dischi sono più vulnerabili.'],
+ ['Ernia','Alla sbarra tieni sempre i piedi appoggiati: niente sospensioni a gambe libere, slanci (kipping) o sollevamenti delle gambe da appeso.'],
  ['Ernia','Stop immediato se senti dolore, formicolio o debolezza lungo la gamba. Poi senti il medico.'],
  ['Dieta','Almeno 2 blocchi con pesce e 2 con legumi alla settimana, al massimo 2 con pasto libero.'],
  ['Dieta','Giorno saltato? Non recuperare e non saltare pasti dopo. Il giorno dopo scegli un blocco normale.'],
@@ -384,7 +394,7 @@ function vSession(){const k=workSess;const X=SESS[k];const d=today();const w=wee
   if(vars)o+=`<select data-var="${vk}" aria-label="Variante">${vars.map(v=>`<option value="${v}" ${v===id?'selected':''}>${ESC(NAMES[v])}</option>`).join('')}</select>`;
   o+=`<p style="margin:8px 0 0"><span class="pill">${id==='ellittica'?ESC(rp):n+' × '+ESC(rp)}</span> ${rest?`<span class="pill">rec. ${rest} s</span>`:''}</p>`;
   o+=`<div class="sets">${Array.from({length:n},(_,j)=>`<button data-set="${vk}" data-j="${j}" data-n="${n}" data-rest="${rest}" data-name="${ESC(NAMES[id])}" class="${j<done?'on':''}" aria-label="Serie ${j+1}">${id==='ellittica'?'✓':j+1}</button>`).join('')}</div>`;
-  if(!['ellittica','birddog','plank','laterale','deadbug','spalliera_push','trazioni','dip','bulgaro'].includes(id))o+=`<label class="kg">Peso per manubrio <input type="number" inputmode="decimal" step="0.5" min="0" data-kg="${id}" value="${todayKg?todayKg.kg:''}" placeholder="${lastKg?lastKg.kg:'kg'}"> kg ${lastKg&&!todayKg?'· l\'ultima volta '+lastKg.kg+' kg':''}</label>`;
+  if(!['ellittica','birddog','plank','laterale','deadbug','spalliera_push','trazioni','sbarra','supina','negativa','scapole','dip','bulgaro'].includes(id))o+=`<label class="kg">Peso per manubrio <input type="number" inputmode="decimal" step="0.5" min="0" data-kg="${id}" value="${todayKg?todayKg.kg:''}" placeholder="${lastKg?lastKg.kg:'kg'}"> kg ${lastKg&&!todayKg?'· l\'ultima volta '+lastKg.kg+' kg':''}</label>`;
   o+=`<details><summary>Come si fa</summary><ul class="cues">${(CUES[id]||[]).map(c=>`<li>${ESC(c)}</li>`).join('')}</ul></details></div></article>`});
  if(k==='A'||k==='B')o+=`<details class="card"><summary>Allungamento finale, 4 minuti</summary><ul class="cues">${STRETCH.map(x=>`<li>${x}</li>`).join('')}</ul></details><div class="tip">Dopo la seduta, entro 1–2 ore: 150 g di yogurt greco o 2 fette di pane integrale con 50 g di fesa.</div>`;
  o+=`<p><button class="btn acc" data-finish="1" style="width:100%">Fine allenamento</button></p><div class="spacer"></div>`;return o}
